@@ -15,10 +15,10 @@ export const EMBOSS_PRESETS = {
 // The glow and the metal around it. Each faceGlow gives the same brightness
 // as champagne at 1.3, so darker hues like blue still clear the bloom.
 export const GLOW_PRESETS = {
-  "Champagne (default)": { faceColor: "#ffd6a0", rimColor: "#cbb594", faceGlow: 1.3 },
+  "Champagne": { faceColor: "#ffd6a0", rimColor: "#cbb594", faceGlow: 1.3 },
   "Amber (the original)": { faceColor: "#ff9a3d", rimColor: "#d9a35f", faceGlow: 2.09 },
   "Gold": { faceColor: "#ffb84a", rimColor: "#d6b06c", faceGlow: 1.67 },
-  "White": { faceColor: "#f1f2f6", rimColor: "#c6cbd4", faceGlow: 1.05 },
+  "White (default)": { faceColor: "#f1f2f6", rimColor: "#c6cbd4", faceGlow: 1.05 },
   "Ice": { faceColor: "#c8d8ff", rimColor: "#b6c3da", faceGlow: 1.36 },
   "Cyan": { faceColor: "#6fd8ff", rimColor: "#a6c4d8", faceGlow: 1.57 },
   "Blue": { faceColor: "#4d86ff", rimColor: "#9eb2d8", faceGlow: 3.62 },
@@ -61,8 +61,22 @@ const GRID = {
   chargePinch: 0.6,
 };
 
+// The grid, dim and fine, sagging into a gravity well around the cube
+const GRID_WELL = {
+  ...GRID,
+  glowStrength: 1.4,
+  lineColor: "#9aacda",
+  lineIntensity: 0.25,
+  lineDensity: 14,
+  lineWidth: 0.025,
+  follow: 0.24,
+  warp: 0.9,
+  warpRadius: 0.3,
+};
+
 export const BACKDROP_PRESETS = {
-  "Light lines (default)": LIGHT_LINES,
+  "Grid well (default)": GRID_WELL,
+  "Light lines": LIGHT_LINES,
   // Blueprint squares, drifting up
   "Grid": GRID,
   // The grid with its cells flaring up and fading, more of them near the cube
@@ -203,18 +217,20 @@ const look = (backdrop, glow, extras = {}) => ({
 
 // Whole looks for the Presets folder, as overrides of the defaults
 export const LOOKS = {
-  "sundbergsolutions.se (default)": look("Light lines (default)", "Champagne (default)"),
+  "sundbergsolutions.se (default)": look("Grid well (default)", "White (default)"),
+  // The site's look until November 2026: champagne S over light lines
+  "Champagne lines": look("Light lines", "Champagne"),
   "Blueprint": look("Grid", "Ice"),
-  "Lit grid": look("Lit grid", "Champagne (default)"),
-  "Kagome": look("Kagome", "Champagne (default)"),
-  "Halftone": look("Halftone", "Champagne (default)"),
+  "Lit grid": look("Lit grid", "Champagne"),
+  "Kagome": look("Kagome", "Champagne"),
+  "Halftone": look("Halftone", "Champagne"),
   "Hive": look("Hive", "Gold"),
-  "Weave": look("Weave", "White"),
+  "Weave": look("Weave", "White (default)"),
   "Warp": look("Warp", "Ice"),
-  "Gravity well": look("Gravity well", "White"),
+  "Gravity well": look("Gravity well", "White (default)"),
   "Synthwave": look("Horizon", "Gold", { FINISH: { vignette: 0.65 } }),
   "Wormhole": look("Tunnel", "Violet"),
-  "Cube room": look("Room", "Champagne (default)"),
+  "Cube room": look("Room", "Champagne"),
   "Topography": look("Contours", "Amber (the original)"),
   // Exactly the S before the Inter Black change: Helvetiker, amber, a thin
   // bevel built out around the letter

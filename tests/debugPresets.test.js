@@ -15,12 +15,12 @@ afterEach(() => {
 describe("debug presets", () => {
   it("show the default ones on a fresh page", () => {
     expect(matchingPreset(EMBOSS_PRESETS, CORE)).toBe("Strong, deep (default)");
-    expect(matchingPreset(GLOW_PRESETS, CORE)).toBe("Champagne (default)");
-    expect(matchingPreset(BACKDROP_PRESETS, BACKDROP)).toBe("Light lines (default)");
+    expect(matchingPreset(GLOW_PRESETS, CORE)).toBe("White (default)");
+    expect(matchingPreset(BACKDROP_PRESETS, BACKDROP)).toBe("Grid well (default)");
   });
 
   it("give every backdrop a known pattern and every backdrop value", () => {
-    const keys = Object.keys(BACKDROP_PRESETS["Light lines (default)"]);
+    const keys = Object.keys(BACKDROP_PRESETS["Light lines"]);
     for (const preset of Object.values(BACKDROP_PRESETS)) {
       expect(Object.keys(BACKDROP_PATTERNS)).toContain(preset.pattern);
       expect(Object.keys(preset).sort()).toEqual([...keys].sort());
