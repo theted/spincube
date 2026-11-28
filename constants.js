@@ -59,11 +59,11 @@ export const CORE = {
   bevelSize: 0.065, // How far the bevel cuts into the glowing face
   bevelSegments: 8, // 1 is a flat chamfer; more rounds it off
   bevelInset: true, // Cut the bevel into the face; false builds it out around the letter
-  faceColor: "#ffd6a0", // Champagne glow
-  faceGlow: 1.3, // Emissive intensity; enough to clear the bloom threshold
+  faceColor: "#f1f2f6", // A white glow
+  faceGlow: 1.05, // Emissive intensity; enough to clear the bloom threshold
   breathe: 0, // How much the glow swells and fades, as a fraction of faceGlow
   breatheSpeed: 0.25, // Breaths per second
-  rimColor: "#cbb594", // Polished metal on the bevel and the letter's sides
+  rimColor: "#c6cbd4", // Polished metal on the bevel and the letter's sides
   rimRoughness: 0.16, // Blur of the metal's reflections; 0 is a mirror
   rimReflection: 1, // Strength of the studio reflected in the metal
   rimGlow: 0.12, // How much of the glow colour the metal gives off itself
@@ -128,25 +128,25 @@ export const BACKDROP = {
   // What the lines draw: "lines" (light lines), "grid", "kagome" (a lattice
   // of hexagons and triangles), "dots", "hex", "weave", "rays", "horizon",
   // "tunnel", "room" or "contours". See shaders/backdropPatterns/.
-  pattern: "lines",
+  pattern: "grid",
   radius: 40,
-  baseTop: "#0b0e18",
-  baseBottom: "#040508",
-  glowColor: "#1e2550", // Nebula behind the cube
-  glowStrength: 0.9,
-  lineColor: "#c8d8ff",
-  lineIntensity: 0.75,
-  lineDensity: 16, // Lines per backdrop unit; for the tunnel its ribs, for the room cells per wall
+  baseTop: "#0a1222",
+  baseBottom: "#03050a",
+  glowColor: "#173058", // Nebula behind the cube
+  glowStrength: 1.4,
+  lineColor: "#9aacda",
+  lineIntensity: 0.25,
+  lineDensity: 14, // Lines per backdrop unit; for the tunnel its ribs, for the room cells per wall
   lineWidth: 0.025, // Fraction of the gap between lines; for the dots their largest size
   cellGlow: 0, // The grid, kagome and hex only: how brightly their cells flare up now and then
   lineDrift: 0.006, // Light lines only: backdrop units per second of upward drift
   speed: 1, // How fast the other patterns move: the grid drifts, the horizon scrolls, the tunnel rushes
   spinBoost: 0, // How much a spinning cube speeds that up, per rad/s above the idle tumble
-  follow: 0, // The room only: the fraction of the cube's spin it turns with
-  warp: 0, // How deep the backdrop sags in around the cube, a gravity well; 0 is flat
-  warpRadius: 0.35, // Size of the well, in backdrop units
-  pulseColor: "#ffd6a0", // Colour of the release flash, the S's champagne
-  chargePinch: 0.55, // How hard the lines bend towards the cube at full charge
+  follow: 0.24, // The room only: the fraction of the cube's spin it turns with
+  warp: 0.9, // How deep the backdrop sags in around the cube, a gravity well; 0 is flat
+  warpRadius: 0.3, // Size of the well, in backdrop units
+  pulseColor: "#f1f2f6", // Colour of the release flash, the S's white
+  chargePinch: 0.6, // How hard the lines bend towards the cube at full charge
 };
 
 // --- Dust ---

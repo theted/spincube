@@ -8,9 +8,10 @@ the cube again.
 
 Live at **https://spincube.sundbergsolutions.se**.
 
-The cube tumbles slowly in front of a dark backdrop of thin light lines. Its
-glass refracts and splits them into rainbow fringes, and a polished studio
-environment draws highlights along its edges. The S inside keeps turning
+The cube tumbles slowly in front of a dark backdrop of a fine grid, which
+sags into a well around it. Its glass refracts and splits the lines into
+rainbow fringes, and a polished studio environment draws highlights along
+its edges. The S inside keeps turning
 back to face you.
 
 ## Controls
@@ -63,15 +64,15 @@ shows the defaults.
 
 **Backdrop** picks what the lines draw (`BACKDROP.pattern`), with a preset
 for each:
-- **lines**, the light lines (the default);
+- **lines**, the light lines;
 - **kagome**, hexagons ringed by small triangles: the triangle grid
   rectified, as the glass is the tetrahedron rectified. Charging slides its
   lines back together into plain triangles, and **cell glow** lights its
   hexagons (Kagome);
-- **grid**, square cells drifting up; with **cell glow** above 0 its cells
-  flare up and fade one by one, more of them near the cube (Lit grid); with
-  **gravity well** above 0 it sags in around the cube and follows it as the
-  camera drifts (Gravity well);
+- **grid**, square cells drifting up (the default, sagging into a well);
+  with **cell glow** above 0 its cells flare up and fade one by one, more
+  of them near the cube (Lit grid); with **gravity well** above 0 it sags
+  in around the cube and follows it as the camera drifts (Gravity well);
 - **dots**, a halftone: dots that grow towards the cube and swell in slow
   waves, **lineWidth** setting the largest (Halftone);
 - **hex**, a honeycomb, whose cells **cell glow** lights up as the grid's
@@ -186,7 +187,7 @@ Recheck the embed after any three upgrade.
   a slightly different shade, prefiltered once with `PMREMGenerator` and
   slowly rotated.
 - **The S**: a single glyph from Inter Black, embedded in
-  `assets/interBlackS.js`. Its faces glow champagne, set in a rounded bevel
+  `assets/interBlackS.js`. Its faces glow white, set in a rounded bevel
   cut into the letter, so they sit inset like an embossed sign. The bevel
   and the sides are polished metal.
 - **Backdrop**: one shader on a large sphere draws the gradient, nebula glow,
