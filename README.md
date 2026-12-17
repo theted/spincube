@@ -6,6 +6,8 @@ tetrahedron with its corners ground off to the middle of each edge), and can
 be a tetrahedron, a truncated tetrahedron, a cuboctahedron, an icosahedron or
 the cube again.
 
+![The glass solid with a glowing white S inside, in front of a dark blue grid that sags in around it](docs/screenshot.webp)
+
 Live at **https://spincube.sundbergsolutions.se**.
 
 The cube tumbles slowly in front of a dark backdrop of a fine grid, which
