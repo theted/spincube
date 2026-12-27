@@ -17,13 +17,13 @@ const _offset = new Vector3();
  * @param {number} dt - Seconds
  * @returns {Quaternion} The same quaternion
  */
-export function integrateRotation(quaternion, omega, dt) {
+export const integrateRotation = (quaternion, omega, dt) => {
   const speed = omega.length();
   if (speed < 1e-9) return quaternion;
   _axis.copy(omega).divideScalar(speed);
   _delta.setFromAxisAngle(_axis, speed * dt);
   return quaternion.premultiply(_delta).normalize();
-}
+};
 
 /**
  * Converts a screen-space drag into a world-space rotation vector, so that the
@@ -36,12 +36,12 @@ export function integrateRotation(quaternion, omega, dt) {
  * @param {Vector3} out - Receives axis * angle
  * @returns {Vector3} out
  */
-export function dragToRotation(dx, dy, sensitivity, cameraQuaternion, out) {
+export const dragToRotation = (dx, dy, sensitivity, cameraQuaternion, out) => {
   return out
     .set(dy, dx, 0)
     .multiplyScalar(sensitivity)
     .applyQuaternion(cameraQuaternion);
-}
+};
 
 /**
  * The shortest rotation taking `from` to `to`, as axis * angle.
@@ -50,7 +50,7 @@ export function dragToRotation(dx, dy, sensitivity, cameraQuaternion, out) {
  * @param {Vector3} out
  * @returns {Vector3} out
  */
-export function rotationBetween(from, to, out) {
+export const rotationBetween = (from, to, out) => {
   _error.copy(from).invert().premultiply(to);
   if (_error.w < 0) {
     _error.set(-_error.x, -_error.y, -_error.z, -_error.w);
@@ -62,7 +62,7 @@ export function rotationBetween(from, to, out) {
   return out
     .set(_error.x, _error.y, _error.z)
     .multiplyScalar(angle / sinHalf);
-}
+};
 
 /**
  * Advances a rotational spring that pulls `quaternion` towards `target`, with
@@ -77,13 +77,13 @@ export function rotationBetween(from, to, out) {
  * @param {Vector3} [params.driveOmega] - Angular velocity of the driving body
  * @param {number} dt - Seconds
  */
-export function stepRotationSpring(
+export const stepRotationSpring = (
   quaternion,
   omega,
   target,
   { stiffness, damping, coupling = 0, driveOmega },
   dt
-) {
+) => {
   const steps = substepCount(dt);
   const h = dt / steps;
   for (let i = 0; i < steps; i++) {
@@ -96,4 +96,4 @@ export function stepRotationSpring(
     omega.addScaledVector(_offset, h);
     integrateRotation(quaternion, omega, h);
   }
-}
+};

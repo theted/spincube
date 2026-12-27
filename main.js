@@ -32,7 +32,7 @@ if (params.has("look") || params.has("pattern")) {
 // Debug panel: ?debug in the URL, or press "d" during development. Once it's
 // open, "d" hides and shows it in any build.
 let debugPanel = null; // A promise of the panel, loaded on first use
-function toggleDebugPanel() {
+const toggleDebugPanel = () => {
   if (debugPanel) {
     debugPanel.then((panel) => panel.toggle());
     return;
@@ -40,7 +40,7 @@ function toggleDebugPanel() {
   debugPanel = import("./components/debugPanel.js").then(({ createDebugPanel }) =>
     createDebugPanel(cube.applySettings)
   );
-}
+};
 const debugRequested = params.has("debug");
 if (debugRequested) toggleDebugPanel();
 if (import.meta.env.DEV || debugRequested) {

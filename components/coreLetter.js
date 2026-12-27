@@ -14,18 +14,18 @@ const shapeKey = () =>
  * @param {Font} font
  * @returns {number}
  */
-function glyphHeight(font) {
+const glyphHeight = (font) => {
   const points = font.generateShapes("S", 1).flatMap((shape) => shape.getPoints());
   const box = new THREE.Box2().setFromPoints(points);
   return box.max.y - box.min.y;
-}
+};
 
 /**
  * Extrudes the S named by CORE.glyph, centred so it can turn about its own
  * middle.
  * @returns {TextGeometry}
  */
-function createLetterGeometry() {
+const createLetterGeometry = () => {
   const data = GLYPHS[CORE.glyph];
   if (!data) throw new Error(`spincube: unknown glyph "${CORE.glyph}"`);
   const font = new Font(data);
@@ -44,14 +44,14 @@ function createLetterGeometry() {
   });
   geometry.center();
   return geometry;
-}
+};
 
 /**
  * Creates the S at the heart of the cube: a glowing face set in a rounded
  * metal bevel, like an embossed sign, on polished metal sides.
  * @returns {{mesh: THREE.Mesh, face: THREE.Material, rim: THREE.Material, applySettings: Function}}
  */
-export function createCoreLetter() {
+export const createCoreLetter = () => {
   // ExtrudeGeometry puts the front and back caps in group 0, the bevel and
   // the sides in group 1
   const face = new THREE.MeshStandardMaterial({
@@ -80,4 +80,4 @@ export function createCoreLetter() {
   applySettings();
 
   return { mesh, face, rim, applySettings };
-}
+};

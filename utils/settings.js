@@ -9,7 +9,7 @@ import * as SETTINGS from "../constants.js";
  * Unknown groups or keys throw, so a typo fails loudly instead of silently.
  * @param {Object} [overrides] - e.g. { CAMERA: { distance: 5 }, SPIN: { idle: { y: 0.2 } } }
  */
-export function applyOverrides(overrides = {}) {
+export const applyOverrides = (overrides = {}) => {
   for (const [group, values] of Object.entries(overrides)) {
     const target = SETTINGS[group];
     if (!isPlainObject(target)) {
@@ -17,7 +17,7 @@ export function applyOverrides(overrides = {}) {
     }
     deepAssign(target, values, group);
   }
-}
+};
 
 /**
  * The values in `current` that differ from `base`, nested the same way, in
@@ -26,7 +26,7 @@ export function applyOverrides(overrides = {}) {
  * @param {Object} base - e.g. { CORE: { faceGlow: 1.3, size: 0.92 } }
  * @returns {Object} e.g. { CORE: { faceGlow: 2 } }
  */
-export function diffSettings(current, base) {
+export const diffSettings = (current, base) => {
   const changes = {};
   for (const [key, value] of Object.entries(current)) {
     if (isPlainObject(value) && isPlainObject(base?.[key])) {
@@ -37,7 +37,7 @@ export function diffSettings(current, base) {
     }
   }
   return changes;
-}
+};
 
 /**
  * The settings that applying `overrides` over `base` gives, as a new object.
@@ -46,7 +46,7 @@ export function diffSettings(current, base) {
  * @param {Object} [overrides] - e.g. { CORE: { faceGlow: 2 } }
  * @returns {Object} e.g. { CORE: { faceGlow: 2, size: 0.92 } }
  */
-export function mergeSettings(base, overrides = {}) {
+export const mergeSettings = (base, overrides = {}) => {
   const merged = structuredClone(base);
   for (const [key, value] of Object.entries(overrides)) {
     merged[key] =
@@ -55,7 +55,7 @@ export function mergeSettings(base, overrides = {}) {
         : structuredClone(value);
   }
   return merged;
-}
+};
 
 /**
  * The first preset whose every value the current settings have. Colours
@@ -65,7 +65,7 @@ export function mergeSettings(base, overrides = {}) {
  * @param {Object} current - e.g. CORE
  * @returns {string|undefined} The preset's name, if one matches
  */
-export function matchingPreset(presets, current) {
+export const matchingPreset = (presets, current) => {
   const same = (a, b) =>
     typeof a === "number" && typeof b === "number"
       ? Math.abs(a - b) < 1e-6
@@ -75,9 +75,9 @@ export function matchingPreset(presets, current) {
   return Object.keys(presets).find((name) =>
     Object.entries(presets[name]).every(([key, value]) => same(value, current[key]))
   );
-}
+};
 
-function deepAssign(target, values, path) {
+const deepAssign = (target, values, path) => {
   for (const [key, value] of Object.entries(values)) {
     if (!(key in target)) {
       throw new Error(`spincube: unknown setting "${path}.${key}"`);
@@ -88,8 +88,8 @@ function deepAssign(target, values, path) {
       target[key] = value;
     }
   }
-}
+};
 
-function isPlainObject(value) {
+const isPlainObject = (value) => {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
+};

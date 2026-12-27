@@ -27,7 +27,7 @@ const CURSOR_CSS = `
  * @param {Function} options.onRelease - Called with { wasDrag, cancelled }
  * @returns {Object} Input state, consume helpers and dispose
  */
-export function createInput(
+export const createInput = (
   element,
   {
     target = element,
@@ -39,7 +39,7 @@ export function createInput(
     onDragStart,
     onRelease,
   }
-) {
+) => {
   const state = {
     pointer: new Vector2(), // -1..1 across the window, for camera parallax
     isDown: false,
@@ -198,17 +198,17 @@ export function createInput(
       setCursor(null);
     },
   };
-}
+};
 
-function ensureCursorStyle() {
+const ensureCursorStyle = () => {
   if (document.getElementById(CURSOR_STYLE_ID)) return;
   const style = document.createElement("style");
   style.id = CURSOR_STYLE_ID;
   style.textContent = CURSOR_CSS;
   document.head.append(style);
-}
+};
 
-function isTyping(event) {
+const isTyping = (event) => {
   const tag = event.target?.tagName;
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-}
+};

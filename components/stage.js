@@ -7,7 +7,7 @@ import { CAMERA, RENDER } from "../constants.js";
  * @param {boolean} [options.transparent] - Leave the canvas see-through around the cube
  * @returns {Object} Stage objects and a resize function
  */
-export function createStage({ transparent = false } = {}) {
+export const createStage = ({ transparent = false } = {}) => {
   const renderer = new THREE.WebGLRenderer({
     antialias: false, // MSAA happens in the post-processing render target
     alpha: transparent,
@@ -39,7 +39,7 @@ export function createStage({ transparent = false } = {}) {
   };
 
   return { renderer, scene, camera, resize };
-}
+};
 
 /**
  * On a transparent canvas, three clears the buffer that glass refracts to
@@ -49,7 +49,7 @@ export function createStage({ transparent = false } = {}) {
  * Recheck it when upgrading three.
  * @param {THREE.WebGLRenderer} renderer
  */
-function keepTransmissionClear(renderer) {
+const keepTransmissionClear = (renderer) => {
   const setClearColor = renderer.setClearColor;
   renderer.setClearColor = function (color, alpha) {
     if (color === 0xffffff && alpha === 0.5) {
@@ -57,7 +57,7 @@ function keepTransmissionClear(renderer) {
     }
     return setClearColor.call(this, color, alpha);
   };
-}
+};
 
 /**
  * How much further back the camera must sit so that at least
@@ -66,8 +66,8 @@ function keepTransmissionClear(renderer) {
  * @param {number} distance - Intended distance
  * @returns {number} A multiplier of 1 or more
  */
-export function portraitFitFactor(camera, distance) {
+export const portraitFitFactor = (camera, distance) => {
   const halfHeight = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const visibleWidth = 2 * distance * halfHeight * camera.aspect;
   return Math.max(1, CAMERA.minVisibleWidth / visibleWidth);
-}
+};

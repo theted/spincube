@@ -7,7 +7,7 @@ import { dustVertexShader, dustFragmentShader } from "../shaders/index.js";
  * @param {boolean} reducedMotion - Keep the motes still
  * @returns {Object} The points plus update, resize and applySettings
  */
-export function createDust(reducedMotion) {
+export const createDust = (reducedMotion) => {
   const positions = new Float32Array(DUST.count * 3);
   const seeds = new Float32Array(DUST.count);
   const direction = new THREE.Vector3();
@@ -79,4 +79,4 @@ export function createDust(reducedMotion) {
   };
 
   return { points, update, resize, applySettings };
-}
+};

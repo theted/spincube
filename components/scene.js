@@ -56,13 +56,28 @@ const DEFAULTS = {
  * @param {Function} [options.onPress] - Called when a press starts
  * @returns {Object} Handle with dispose, pause, resume and applySettings
  */
-export function mountSpinCube(container, options = {}) {
+export const mountSpinCube = (container, options = {}) => {
   const opts = { ...DEFAULTS, ...options };
   applyOverrides(opts.overrides);
   const transparent = opts.background === "transparent";
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
+
+  const resize = () => {
+    const width = Math.max(1, container.clientWidth);
+    const height = Math.max(1, container.clientHeight);
+    const pixelRatio = resizeStage(width, height);
+    const layout =
+      (typeof opts.layout === "function" ? opts.layout(width, height) : opts.layout) ?? {};
+    const { x = 0.5, y = 0.5, zoom = 1 } = layout;
+    camera.zoom = zoom;
+    // An off-axis projection puts the cube (and the backdrop's centre) at
+    // (x, y) of the canvas without turning the camera
+    camera.setViewOffset(width, height, width * (0.5 - x), height * (0.5 - y), width, height);
+    post.resize(width, height, pixelRatio);
+    dust.resize(height * pixelRatio, camera.fov, zoom);
+  };
 
   const { renderer, scene, camera, resize: resizeStage } = createStage({
     transparent,
@@ -96,6 +111,19 @@ export function mountSpinCube(container, options = {}) {
   const post = createPostProcessing(renderer, scene, camera, { transparent });
   const motion = createMotion({ reducedMotion });
 
+  const isOverCube = (event) => {
+    if (opts.pressAnywhere) return true;
+    const rect = canvas.getBoundingClientRect();
+    pointerNdc.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    raycaster.setFromCamera(pointerNdc, camera);
+    spinCube.root.getWorldPosition(hitSphere.center);
+    hitSphere.radius = solidReach() * 0.87 * spinCube.root.scale.x;
+    return raycaster.ray.intersectsSphere(hitSphere);
+  };
+
   const input = createInput(canvas, {
     target: opts.pointerTarget ?? canvas,
     dragThreshold: PRESS.dragThreshold,
@@ -114,52 +142,24 @@ export function mountSpinCube(container, options = {}) {
   const dragPixels = new THREE.Vector2();
   const dragRotation = new THREE.Vector3();
 
-  function resize() {
-    const width = Math.max(1, container.clientWidth);
-    const height = Math.max(1, container.clientHeight);
-    const pixelRatio = resizeStage(width, height);
-    const layout =
-      (typeof opts.layout === "function" ? opts.layout(width, height) : opts.layout) ?? {};
-    const { x = 0.5, y = 0.5, zoom = 1 } = layout;
-    camera.zoom = zoom;
-    // An off-axis projection puts the cube (and the backdrop's centre) at
-    // (x, y) of the canvas without turning the camera
-    camera.setViewOffset(width, height, width * (0.5 - x), height * (0.5 - y), width, height);
-    post.resize(width, height, pixelRatio);
-    dust.resize(height * pixelRatio, camera.fov, zoom);
-  }
-
   // Whether a pointer event lands on the cube: a sphere a little larger than
   // its faces, so a press near an edge still counts
   const raycaster = new THREE.Raycaster();
   const hitSphere = new THREE.Sphere();
   const pointerNdc = new THREE.Vector2();
-  function isOverCube(event) {
-    if (opts.pressAnywhere) return true;
-    const rect = canvas.getBoundingClientRect();
-    pointerNdc.set(
-      ((event.clientX - rect.left) / rect.width) * 2 - 1,
-      -((event.clientY - rect.top) / rect.height) * 2 + 1
-    );
-    raycaster.setFromCamera(pointerNdc, camera);
-    spinCube.root.getWorldPosition(hitSphere.center);
-    hitSphere.radius = solidReach() * 0.87 * spinCube.root.scale.x;
-    return raycaster.ray.intersectsSphere(hitSphere);
-  }
-
-  function applySettings() {
+  const applySettings = () => {
     spinCube.applySettings();
     backdrop?.applySettings();
     dust.applySettings();
     post.applySettings();
-  }
+  };
 
   /**
    * Advances and renders one frame.
    * @param {number} dt - Seconds since the last frame
    * @param {number} time - Seconds since start
    */
-  function frame(dt, time) {
+  const frame = (dt, time) => {
     input.consumeDrag(dragPixels);
     if (input.state.isDragging) {
       dragToRotation(
@@ -210,7 +210,7 @@ export function mountSpinCube(container, options = {}) {
     scene.environmentRotation.y = time * 0.05 * motion.motionScale;
 
     post.render();
-  }
+  };
 
   // The loop runs only while it's wanted: not paused by the caller, the
   // container on screen and the tab visible
@@ -282,4 +282,4 @@ export function mountSpinCube(container, options = {}) {
       delete container.dataset.spincube;
     },
   };
-}
+};

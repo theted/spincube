@@ -8,12 +8,12 @@ const _rotation = new THREE.Matrix4();
 const _toRoom = new THREE.Quaternion();
 
 /** The fragment shader for a pattern name, or the light lines for an unknown one */
-function patternShader(name) {
+const patternShader = (name) => {
   if (!BACKDROP_PATTERNS[name]) {
     console.warn(`spincube: unknown backdrop pattern "${name}", drawing the light lines`);
   }
   return backdropFragmentShader(BACKDROP_PATTERNS[name] ?? BACKDROP_PATTERNS.lines);
-}
+};
 
 /**
  * Creates the backdrop: a large sphere around the scene with a shader-drawn
@@ -21,7 +21,7 @@ function patternShader(name) {
  * so the glass cube refracts it.
  * @returns {Object} The mesh plus update and applySettings functions
  */
-export function createBackdrop() {
+export const createBackdrop = () => {
   const uniforms = {
     u_time: { value: 0 },
     u_flow: { value: 0 },
@@ -124,4 +124,4 @@ export function createBackdrop() {
   };
 
   return { mesh, update, applySettings };
-}
+};
