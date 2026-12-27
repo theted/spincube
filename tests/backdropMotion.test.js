@@ -16,12 +16,12 @@ afterEach(() => {
   Object.assign(BACKDROP, original);
 });
 
-function run(state, seconds, omega, motionScale = 1) {
+const run = (state, seconds, omega, motionScale = 1) => {
   for (let t = 0; t < seconds - 1e-9; t += DT) {
     stepBackdropMotion(state, { dt: DT, omega, motionScale });
   }
   return state;
-}
+};
 
 describe("backdrop motion", () => {
   const resting = new Vector3(0.14, 0.34, 0.05);

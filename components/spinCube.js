@@ -9,7 +9,7 @@ import { createCoreLetter } from "./coreLetter.js";
  * shared scale and float; the cube and the letter rotate independently.
  * @returns {Object} The root group, its parts, and update/applySettings
  */
-export function createSpinCube() {
+export const createSpinCube = () => {
   const root = new THREE.Group();
   const glass = createGlassSolid();
   const core = createCoreLetter();
@@ -45,4 +45,4 @@ export function createSpinCube() {
   };
 
   return { root, glass, core, update, applySettings };
-}
+};

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { approachFactor, stepSpring } from "../utils/spring.js";
 
-function simulate(stiffness, damping, dt, seconds) {
+const simulate = (stiffness, damping, dt, seconds) => {
   const spring = { value: 0, velocity: 0 };
   let peak = 0;
   for (let t = 0; t < seconds; t += dt) {
@@ -9,7 +9,7 @@ function simulate(stiffness, damping, dt, seconds) {
     peak = Math.max(peak, spring.value);
   }
   return { ...spring, peak };
-}
+};
 
 describe("stepSpring", () => {
   it("settles on the target", () => {

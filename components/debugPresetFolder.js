@@ -15,7 +15,7 @@ import { CUSTOM, addCopyButton, addPresetPicker } from "./debugControls.js";
  * @param {Function} refresh - Updates every control to its value
  * @returns {GUI} The folder
  */
-export function addPresetFolder(gui, store, commit, refresh) {
+export const addPresetFolder = (gui, store, commit, refresh) => {
   const { presets } = store;
   const folder = gui.addFolder("Presets");
   const freeName = () => {
@@ -65,4 +65,4 @@ export function addPresetFolder(gui, store, commit, refresh) {
   addCopyButton(folder, "Copy all presets", presets.all);
   folder.add({ remove }, "remove").name("Delete preset");
   return folder;
-}
+};

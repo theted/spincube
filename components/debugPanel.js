@@ -24,7 +24,7 @@ const { BACKDROP, BLOOM, CORE, CORE_SPRING, DUST, FINISH, FLOAT, GLASS, PRESS, P
  * @param {Function} applySettings - Pushes all settings to materials and uniforms
  * @returns {{toggle: Function}} Shows or hides the panel
  */
-export function createDebugPanel(applySettings) {
+export const createDebugPanel = (applySettings) => {
   // The candidate glyphs join the default only once the panel is open
   Object.assign(GLYPHS, GLYPH_CANDIDATES);
   // Bring back an earlier visit's changes before the controls read the values
@@ -193,4 +193,4 @@ export function createDebugPanel(applySettings) {
   presets.open();
   backdrop.open();
   return { toggle: () => setVisible(gui._hidden) };
-}
+};

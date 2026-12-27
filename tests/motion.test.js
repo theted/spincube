@@ -14,14 +14,14 @@ import {
 const camera = new Vector3(0, 0, CAMERA.distance);
 const DT = 1 / 60;
 
-function run(motion, seconds, { isDragging = false, startTime = 0 } = {}) {
+const run = (motion, seconds, { isDragging = false, startTime = 0 } = {}) => {
   let time = startTime;
   for (let t = 0; t < seconds; t += DT) {
     time += DT;
     stepMotion(motion, { dt: DT, time, isDragging, cameraPosition: camera });
   }
   return time;
-}
+};
 
 describe("motion", () => {
   it("charges while held and releases a stronger pulse for a longer hold", () => {

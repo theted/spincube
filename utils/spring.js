@@ -13,7 +13,7 @@ const MAX_SUBSTEP = 1 / 240;
  * @param {number} dt - Seconds to advance
  * @returns {{value: number, velocity: number}} The same spring
  */
-export function stepSpring(spring, target, stiffness, damping, dt) {
+export const stepSpring = (spring, target, stiffness, damping, dt) => {
   const steps = substepCount(dt);
   const h = dt / steps;
   for (let i = 0; i < steps; i++) {
@@ -23,7 +23,7 @@ export function stepSpring(spring, target, stiffness, damping, dt) {
     spring.value += spring.velocity * h;
   }
   return spring;
-}
+};
 
 /**
  * Fraction to move towards a target this frame for exponential smoothing,
@@ -32,15 +32,15 @@ export function stepSpring(spring, target, stiffness, damping, dt) {
  * @param {number} dt - Seconds since the last frame
  * @returns {number} A factor in [0, 1)
  */
-export function approachFactor(rate, dt) {
+export const approachFactor = (rate, dt) => {
   return 1 - Math.exp(-rate * dt);
-}
+};
 
 /**
  * Number of substeps needed to keep each step at or below MAX_SUBSTEP.
  * @param {number} dt - Seconds to advance
  * @returns {number} Substep count, at least 1
  */
-export function substepCount(dt) {
+export const substepCount = (dt) => {
   return Math.max(1, Math.ceil(dt / MAX_SUBSTEP));
-}
+};

@@ -12,11 +12,11 @@ const shapeKey = () => [SOLID.form, SOLID.size, SOLID.rounding, SOLID.segments].
  * How far the solid's corners reach from its centre, for hit tests.
  * @returns {number}
  */
-export function solidReach() {
+export const solidReach = () => {
   const corners = SOLIDS[SOLID.form];
   if (!corners) throw new Error(`spincube: unknown solid "${SOLID.form}"`);
   return SOLID.size / innerRadius(corners);
-}
+};
 
 /**
  * Cuts the solid named by SOLID.form, its faces SOLID.size from the centre
@@ -24,7 +24,7 @@ export function solidReach() {
  * group of their own (see utils/cutFaces.js).
  * @returns {THREE.BufferGeometry}
  */
-function createSolidGeometry() {
+const createSolidGeometry = () => {
   const { form, size, rounding, segments } = SOLID;
   if (form === "cube") {
     return groupCutFaces(new RoundedBoxGeometry(size * 2, size * 2, size * 2, segments, rounding));
@@ -38,10 +38,10 @@ function createSolidGeometry() {
     segments
   );
   return groupCutFaces(hull, CUTS[form]);
-}
+};
 
 /** Copies the GLASS settings onto a material. */
-function applyGlass(material) {
+const applyGlass = (material) => {
   material.color.set(GLASS.color);
   material.roughness = GLASS.roughness;
   material.thickness = GLASS.thickness;
@@ -53,7 +53,7 @@ function applyGlass(material) {
   material.attenuationDistance = GLASS.attenuationDistance;
   material.envMapIntensity = GLASS.envMapIntensity;
   material.specularIntensity = GLASS.specularIntensity;
-}
+};
 
 const createGlassMaterial = () =>
   new THREE.MeshPhysicalMaterial({
@@ -69,7 +69,7 @@ const createGlassMaterial = () =>
  * the tetrahedron it was cut from.
  * @returns {{mesh: THREE.Mesh, applySettings: Function}}
  */
-export function createGlassSolid() {
+export const createGlassSolid = () => {
   solidReach(); // Fails early on an unknown form
   const clear = createGlassMaterial();
   const cut = createGlassMaterial();
@@ -92,4 +92,4 @@ export function createGlassSolid() {
   applySettings();
 
   return { mesh, applySettings };
-}
+};

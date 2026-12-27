@@ -17,7 +17,7 @@ export const CUSTOM = "custom";
  * @param {Function} load - Applies the named preset
  * @returns {Controller} The dropdown; give .options() [CUSTOM, ...names] to change the list
  */
-export function addPresetPicker(folder, label, names, matching, load) {
+export const addPresetPicker = (folder, label, names, matching, load) => {
   // lil-gui reads and writes the value through these
   const state = {
     get preset() {
@@ -28,7 +28,7 @@ export function addPresetPicker(folder, label, names, matching, load) {
     },
   };
   return folder.add(state, "preset", [CUSTOM, ...names]).name(label);
-}
+};
 
 /**
  * A preset dropdown that sets a few values of one settings group at once,
@@ -41,7 +41,7 @@ export function addPresetPicker(folder, label, names, matching, load) {
  * @param {Function} [onLoad] - Called with a preset's values once they're set
  * @returns {Controller}
  */
-export function addValuePreset(folder, target, presets, commit, refresh, onLoad) {
+export const addValuePreset = (folder, target, presets, commit, refresh, onLoad) => {
   const load = (name) => {
     Object.assign(target, presets[name]);
     onLoad?.(presets[name]);
@@ -49,7 +49,7 @@ export function addValuePreset(folder, target, presets, commit, refresh, onLoad)
     refresh();
   };
   return addPresetPicker(folder, "preset", Object.keys(presets), () => matchingPreset(presets, target), load);
-}
+};
 
 /**
  * A button that copies some text, and says so on its label for a moment.
@@ -57,21 +57,21 @@ export function addValuePreset(folder, target, presets, commit, refresh, onLoad)
  * @param {string} label
  * @param {Function} text - Returns the text to copy
  */
-export function addCopyButton(gui, label, text) {
+export const addCopyButton = (gui, label, text) => {
   const copy = async () => {
     if (!(await copyText(text()))) return;
     button.name("Copied ✓");
     setTimeout(() => button.name(label), 1500);
   };
   const button = gui.add({ copy }, "copy").name(label);
-}
+};
 
 /**
  * A small corner button that shows the hidden panel again.
  * @param {Function} onClick
  * @returns {HTMLButtonElement}
  */
-export function createRevealButton(onClick) {
+export const createRevealButton = (onClick) => {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = "Controls";
@@ -91,4 +91,4 @@ export function createRevealButton(onClick) {
   button.addEventListener("click", onClick);
   document.body.append(button);
   return button;
-}
+};

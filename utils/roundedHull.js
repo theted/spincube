@@ -8,7 +8,7 @@ import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
 const SAME = 1e-4;
 
 /** The distinct outward face normals of a convex solid, and the corners on each face. */
-function findFaces(corners) {
+const findFaces = (corners) => {
   const hull = new ConvexGeometry(corners);
   const normal = hull.getAttribute("normal");
   const faces = [];
@@ -24,10 +24,10 @@ function findFaces(corners) {
   }
   hull.dispose();
   return faces;
-}
+};
 
 /** Directions covering a sphere evenly, for the corner patches. */
-function sphereDirections(detail) {
+const sphereDirections = (detail) => {
   const sphere = new THREE.IcosahedronGeometry(1, detail);
   const position = sphere.getAttribute("position");
   const seen = new Set();
@@ -42,7 +42,7 @@ function sphereDirections(detail) {
   }
   sphere.dispose();
   return directions;
-}
+};
 
 /**
  * Builds the rounded solid's geometry, with exact normals: a face's normal
@@ -52,7 +52,7 @@ function sphereDirections(detail) {
  * @param {number} [segments] - Steps across each rounded edge
  * @returns {THREE.BufferGeometry}
  */
-export function createRoundedHull(corners, radius, segments = 8) {
+export const createRoundedHull = (corners, radius, segments = 8) => {
   const faces = findFaces(corners);
   const fill = sphereDirections(Math.max(1, Math.round(segments / 3)));
 
@@ -99,4 +99,4 @@ export function createRoundedHull(corners, radius, segments = 8) {
   }
   normal.needsUpdate = true;
   return geometry;
-}
+};

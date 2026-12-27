@@ -16,22 +16,22 @@ const toJSON = (value) => JSON.stringify(value, null, 2);
 
 // Storage can be unavailable (private windows, blocked site data); the panel
 // then works for the visit only
-function readStored(key, fallback) {
+const readStored = (key, fallback) => {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
     return fallback;
   }
-}
+};
 
-function writeStored(key, value) {
+const writeStored = (key, value) => {
   try {
     if (value === undefined) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // Not kept; it still applies until the page is left
   }
-}
+};
 
 /**
  * Keeps the panel's work in localStorage:
@@ -45,7 +45,7 @@ function writeStored(key, value) {
  * @param {Object<string, Object>} [options.looks] - Built-in looks by name, as overrides
  * @returns {Object} The store
  */
-export function createSettingsStore({ looks = {} } = {}) {
+export const createSettingsStore = ({ looks = {} } = {}) => {
   const defaults = snapshot();
   const changes = () => diffSettings(snapshot(), defaults);
   const saved = () => readStored(PRESETS_KEY, {});
@@ -109,7 +109,7 @@ export function createSettingsStore({ looks = {} } = {}) {
     },
   };
   return store;
-}
+};
 
 /**
  * Puts text on the clipboard. Where that's refused, it's shown in a prompt
@@ -117,7 +117,7 @@ export function createSettingsStore({ looks = {} } = {}) {
  * @param {string} text
  * @returns {Promise<boolean>} Whether it reached the clipboard
  */
-export async function copyText(text) {
+export const copyText = async (text) => {
   try {
     await navigator.clipboard.writeText(text);
     return true;
@@ -125,4 +125,4 @@ export async function copyText(text) {
     window.prompt("Copy the settings:", text);
     return false;
   }
-}
+};

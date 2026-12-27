@@ -27,7 +27,7 @@ const SWEEP = [
  * @param {THREE.WebGLRenderer} renderer
  * @returns {THREE.Texture} PMREM environment texture
  */
-export function createStudioEnvironment(renderer) {
+export const createStudioEnvironment = (renderer) => {
   const envScene = new THREE.Scene();
 
   envScene.add(createRoom());
@@ -46,10 +46,10 @@ export function createStudioEnvironment(renderer) {
   });
 
   return envMap;
-}
+};
 
 /** A sphere around the studio, shaded from floor to sky by SWEEP */
-function createRoom() {
+const createRoom = () => {
   const geometry = new THREE.SphereGeometry(20, 32, 24);
   const position = geometry.getAttribute("position");
   const colors = new Float32Array(position.count * 3);
@@ -70,9 +70,9 @@ function createRoom() {
     geometry,
     new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })
   );
-}
+};
 
-function createPanel({ size, position, intensity, color }) {
+const createPanel = ({ size, position, intensity, color }) => {
   const material = new THREE.MeshBasicMaterial({
     color,
     side: THREE.DoubleSide,
@@ -82,4 +82,4 @@ function createPanel({ size, position, intensity, color }) {
   mesh.position.set(...position);
   mesh.lookAt(0, 0, 0);
   return mesh;
-}
+};

@@ -20,7 +20,7 @@ import { finishVertexShader, finishFragmentShader } from "../shaders/index.js";
  * @param {boolean} [options.transparent]
  * @returns {Object} Passes plus render, resize, update, applySettings and dispose
  */
-export function createPostProcessing(renderer, scene, camera, { transparent = false } = {}) {
+export const createPostProcessing = (renderer, scene, camera, { transparent = false } = {}) => {
   const target = new THREE.WebGLRenderTarget(1, 1, {
     type: THREE.HalfFloatType,
     samples: RENDER.msaaSamples,
@@ -85,4 +85,4 @@ export function createPostProcessing(renderer, scene, camera, { transparent = fa
       composer.dispose();
     },
   };
-}
+};

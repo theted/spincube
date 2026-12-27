@@ -75,7 +75,7 @@ const THREE_QUARTER = new Euler(0.3, -0.45, 0);
  * @param {string} form - A key of SOLIDS
  * @returns {Quaternion}
  */
-export function restingQuaternion(form) {
+export const restingQuaternion = (form) => {
   const front = FRONTS[form];
   if (!front) return new Quaternion().setFromEuler(THREE_QUARTER);
 
@@ -85,7 +85,7 @@ export function restingQuaternion(form) {
   const up = new Vector3(...front.up).projectOnPlane(face).applyQuaternion(turn);
   const roll = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), Math.atan2(up.x, up.y));
   return turn.premultiply(roll).premultiply(new Quaternion().setFromEuler(TIP));
-}
+};
 
 /**
  * How far a solid's faces are from its centre, as a fraction of how far its
@@ -93,7 +93,7 @@ export function restingQuaternion(form) {
  * @param {number[][]} corners - Corners on the unit sphere
  * @returns {number}
  */
-export function innerRadius(corners) {
+export const innerRadius = (corners) => {
   let nearest = 1;
   for (let a = 0; a < corners.length; a++) {
     for (let b = a + 1; b < corners.length; b++) {
@@ -118,4 +118,4 @@ export function innerRadius(corners) {
     }
   }
   return nearest;
-}
+};

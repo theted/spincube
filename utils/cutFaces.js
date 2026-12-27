@@ -15,7 +15,7 @@ const SAME = 1e-3;
  * @param {number[][]} cuts - Outward normals of the cut faces, any length
  * @returns {THREE.BufferGeometry} The same geometry
  */
-export function groupCutFaces(geometry, cuts = []) {
+export const groupCutFaces = (geometry, cuts = []) => {
   geometry.clearGroups();
   if (!cuts.length) {
     geometry.addGroup(0, Infinity, 0);
@@ -56,4 +56,4 @@ export function groupCutFaces(geometry, cuts = []) {
   geometry.addGroup(0, kept.length * 3, 0);
   geometry.addGroup(kept.length * 3, cut.length * 3, 1);
   return geometry;
-}
+};

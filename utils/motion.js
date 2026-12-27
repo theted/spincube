@@ -39,7 +39,7 @@ const _coreSpring = { ...CORE_SPRING, driveOmega: null };
  * @param {boolean} [options.reducedMotion] - Calmer idle motion
  * @returns {Object} Motion state
  */
-export function createMotion({ reducedMotion = false } = {}) {
+export const createMotion = ({ reducedMotion = false } = {}) => {
   return {
     // Start mostly face-on so the S reads cleanly before the tumble turns it
     cubeQuaternion: restingQuaternion(SOLID.form),
@@ -61,17 +61,17 @@ export function createMotion({ reducedMotion = false } = {}) {
     floatOffset: 0,
     motionScale: reducedMotion ? 0.35 : 1,
   };
-}
+};
 
 /** A press started: begin charging. */
-export function pressMotion(motion) {
+export const pressMotion = (motion) => {
   motion.isCharging = true;
-}
+};
 
 /** The press turned into a drag: drop the charge. */
-export function cancelCharge(motion) {
+export const cancelCharge = (motion) => {
   motion.isCharging = false;
-}
+};
 
 /**
  * The press ended. A drag throws the cube; a click releases a pulse whose
@@ -82,7 +82,7 @@ export function cancelCharge(motion) {
  * @param {Function} [random] - Source of randomness for the spin kick
  * @returns {number} Pulse strength, or 0 for a throw or a cancel
  */
-export function releaseMotion(motion, { wasDrag, cancelled = false }, random = Math.random) {
+export const releaseMotion = (motion, { wasDrag, cancelled = false }, random = Math.random) => {
   motion.isCharging = false;
 
   if (cancelled) {
@@ -109,7 +109,7 @@ export function releaseMotion(motion, { wasDrag, cancelled = false }, random = M
   motion.pulse.time = 0;
   motion.pulse.strength = strength;
   return strength;
-}
+};
 
 /**
  * Applies one frame of dragging. The cube follows the pointer directly while
@@ -118,24 +118,24 @@ export function releaseMotion(motion, { wasDrag, cancelled = false }, random = M
  * @param {Vector3} rotation - World-space axis * angle dragged this frame
  * @param {number} dt - Seconds
  */
-export function dragMotion(motion, rotation, dt) {
+export const dragMotion = (motion, rotation, dt) => {
   integrateRotation(motion.cubeQuaternion, rotation, 1);
   if (dt <= 0) return;
   _instant.copy(rotation).divideScalar(dt);
   motion.throwOmega.lerp(_instant, approachFactor(SPIN.throwSmoothing, dt));
-}
+};
 
 /**
  * Moves the zoom target by a wheel delta.
  * @param {Object} motion
  * @param {number} wheelDelta - Pixels; positive zooms out
  */
-export function zoomMotion(motion, wheelDelta) {
+export const zoomMotion = (motion, wheelDelta) => {
   motion.zoomTarget = Math.min(
     CAMERA.maxDistance,
     Math.max(CAMERA.minDistance, motion.zoomTarget + wheelDelta * ZOOM.sensitivity)
   );
-}
+};
 
 /**
  * Advances everything by one frame.
@@ -147,7 +147,7 @@ export function zoomMotion(motion, wheelDelta) {
  * @param {Vector3} frame.cameraPosition
  * @returns {Object} motion
  */
-export function stepMotion(motion, { dt, time, isDragging, cameraPosition }) {
+export const stepMotion = (motion, { dt, time, isDragging, cameraPosition }) => {
   if (motion.isCharging) {
     motion.charge = Math.min(1, motion.charge + dt / PRESS.chargeTime);
   } else {
@@ -199,16 +199,16 @@ export function stepMotion(motion, { dt, time, isDragging, cameraPosition }) {
   motion.floatOffset =
     Math.sin(time * FLOAT.speed) * FLOAT.amplitude * motion.motionScale;
   return motion;
-}
+};
 
 /** Hermite ease for 0..1 values. */
-export function smoothstep01(x) {
+export const smoothstep01 = (x) => {
   return x * x * (3 - 2 * x);
-}
+};
 
 // Orientation that points the letter's front (+Z) at the camera, turned
 // about its upright axis by its own spin, and rocked gently
-function coreTarget(cameraPosition, motion, out) {
+const coreTarget = (cameraPosition, motion, out) => {
   _lookAt.lookAt(cameraPosition, ORIGIN, UP);
   out.setFromRotationMatrix(_lookAt);
   const phase = motion.swayPhase;
@@ -216,4 +216,4 @@ function coreTarget(cameraPosition, motion, out) {
   _swayEuler.set(Math.sin(phase * 0.43) * sway * 0.5, Math.sin(phase * 0.61) * sway, 0);
   _spin.setFromAxisAngle(UP, motion.coreSpin);
   return out.multiply(_spin).multiply(_sway.setFromEuler(_swayEuler));
-}
+};
