@@ -32,7 +32,8 @@ export const createDebugPanel = (applySettings) => {
   store.restore();
   applySettings();
 
-  const gui = new GUI();
+  // Wide enough for the longest look and preset names
+  const gui = new GUI({ width: 310 });
   const showCount = () => gui.title(`SpinCube · ${store.count()} changed`);
   // The dropdowns, the preset ones among them, show what the settings match
   const showPresets = () => {

@@ -47,6 +47,14 @@ describe("input", () => {
     expect(state().presses).toBe(2);
   });
 
+  it("leaves Space to a button reached with the keyboard, not one left focused by a click", () => {
+    expect(space("keydown", button(true)).defaultPrevented).toBe(false);
+    expect(presses).not.toHaveBeenCalled();
+
+    expect(space("keydown", button(false)).defaultPrevented).toBe(true);
+    expect(presses).toHaveBeenCalledOnce();
+  });
+
   it("presses with the main button only, leaving the others to the browser", () => {
     for (const mouseButton of [1, 2]) {
       const down = event("pointerdown", { button: mouseButton, pointerId: 1, clientX: 0, clientY: 0 });

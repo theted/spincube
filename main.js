@@ -13,6 +13,11 @@ const cube = mountSpinCube(document.body, {
   keyboard: true,
   touchAction: "none",
   pressAnywhere: true,
+  // A press on the scene leaves focus where it was, so hand the keyboard back
+  // from the debug panel's fields, or Space and "d" would stay with them
+  onPress: () => {
+    if (document.activeElement?.closest(".lil-gui")) document.activeElement.blur();
+  },
 });
 
 // A look to start with, without the debug panel: ?look=Kagome (any of the
@@ -45,7 +50,10 @@ const debugRequested = params.has("debug");
 if (debugRequested) toggleDebugPanel();
 if (import.meta.env.DEV || debugRequested) {
   window.addEventListener("keydown", (event) => {
-    if (event.key === "d" && event.target === document.body) toggleDebugPanel();
+    // Not while typing in one of the panel's fields, and not Ctrl or Cmd+D,
+    // which is the browser's bookmark
+    if (event.key !== "d" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!event.target.closest?.("input, select, textarea")) toggleDebugPanel();
   });
 }
 if (import.meta.env.DEV) {

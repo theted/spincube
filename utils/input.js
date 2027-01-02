@@ -155,7 +155,7 @@ export const createInput = (
   };
   if (keyboard) {
     windowHandlers.keydown = (event) => {
-      if (event.code !== "Space" || event.repeat || isTyping(event)) return;
+      if (event.code !== "Space" || event.repeat || isForControl(event)) return;
       event.preventDefault();
       if (state.isDown) return;
       spaceDown = true;
@@ -179,7 +179,7 @@ export const createInput = (
     for (const [type, handler] of Object.entries(handlers)) {
       eventTarget[method](type, handler, {
         capture: eventTarget === target,
-        passive: !["pointerdown", "wheel", "contextmenu"].includes(type),
+        passive: !["pointerdown", "wheel", "contextmenu", "keydown"].includes(type),
       });
     }
   };
@@ -216,7 +216,10 @@ const ensureCursorStyle = () => {
   document.head.append(style);
 };
 
-const isTyping = (event) => {
+// Space belongs to a field being filled in, and to a button or link reached
+// with the keyboard. A button merely left focused by a click doesn't keep it.
+const isForControl = (event) => {
   const tag = event.target?.tagName;
-  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+  return (tag === "BUTTON" || tag === "A") && event.target.matches(":focus-visible");
 };
