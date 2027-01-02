@@ -46,4 +46,16 @@ describe("input", () => {
     space("keydown");
     expect(state().presses).toBe(2);
   });
+
+  it("presses with the main button only, leaving the others to the browser", () => {
+    for (const mouseButton of [1, 2]) {
+      const down = event("pointerdown", { button: mouseButton, pointerId: 1, clientX: 0, clientY: 0 });
+      element.dispatchEvent(down);
+      expect(down.defaultPrevented).toBe(false);
+    }
+    expect(presses).not.toHaveBeenCalled();
+
+    element.dispatchEvent(event("pointerdown", { button: 0, pointerId: 1, clientX: 0, clientY: 0 }));
+    expect(presses).toHaveBeenCalledOnce();
+  });
 });
