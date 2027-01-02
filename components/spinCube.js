@@ -28,8 +28,8 @@ export const createSpinCube = () => {
     const charge = smoothstep01(motion.charge);
     const tremble = charge * charge * charge * 0.012;
     root.position.set(
-      (Math.random() - 0.5) * tremble,
-      motion.floatOffset + (Math.random() - 0.5) * tremble,
+      motion.lean.x.value + (Math.random() - 0.5) * tremble,
+      motion.floatOffset + motion.lean.y.value + (Math.random() - 0.5) * tremble,
       0
     );
 

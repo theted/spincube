@@ -9,7 +9,7 @@ import { createSettingsStore } from "./debugSettings.js";
 import { addCopyButton, addValuePreset, createRevealButton } from "./debugControls.js";
 import { addPresetFolder } from "./debugPresetFolder.js";
 
-const { BACKDROP, BLOOM, CORE, CORE_SPRING, DUST, FINISH, FLOAT, GLASS, PRESS, PULSE, RENDER, SOLID, SPIN } =
+const { BACKDROP, BLOOM, CORE, CORE_SPRING, DUST, FINISH, FLOAT, GLASS, GRAB, PRESS, PULSE, RENDER, SOLID, SPIN } =
   SETTINGS;
 
 /**
@@ -73,6 +73,7 @@ export const createDebugPanel = (applySettings) => {
   glass.addColor(GLASS, "attenuationColor");
   glass.add(GLASS, "envMapIntensity", 0, 4, 0.05).name("reflection");
   glass.add(GLASS, "specularIntensity", 0, 2, 0.05).name("specular");
+  glass.add(GLASS, "lightFollow", 0, 3, 0.05).name("light follows pointer");
 
   // The S, in plain words: its font and size, then how it's embossed, how it
   // glows, how it moves and the metal around the glow. Each preset sets the
@@ -128,6 +129,10 @@ export const createDebugPanel = (applySettings) => {
   motion.add(PRESS, "squash", 0, 0.3, 0.005);
   motion.add(PRESS, "damping", 1, 40, 0.5).name("wobble damping");
   motion.add(PRESS, "kick", 0, 20, 0.1).name("release kick");
+  motion.add(GRAB, "brake", 0, 30, 0.5).name("catch on press");
+  motion.add(GRAB, "lift", 0, 0.2, 0.005).name("lift when dragged");
+  motion.add(GRAB, "lean", 0, 0.08, 0.001).name("lean into a fling");
+  motion.add(GRAB, "damping", 1, 40, 0.5).name("lean damping");
   motion.add(FLOAT, "amplitude", 0, 0.3, 0.005).name("float height");
   motion.add(FLOAT, "speed", 0, 3, 0.05).name("float speed");
 

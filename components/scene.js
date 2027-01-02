@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { CAMERA, PRESS, SPIN } from "../constants.js";
+import { CAMERA, GLASS, PRESS, SPIN } from "../constants.js";
 import { applyOverrides } from "../utils/settings.js";
 import { createInput } from "../utils/input.js";
 import {
@@ -207,7 +207,13 @@ export const mountSpinCube = (container, options = {}) => {
     });
     dust.update(time, motion.pulse, charge);
     post.update(time, charge);
-    scene.environmentRotation.y = time * 0.05 * motion.motionScale;
+    // The studio drifts round by itself and turns after the pointer
+    const follow = GLASS.lightFollow * motion.motionScale;
+    scene.environmentRotation.set(
+      -smoothedPointer.y * follow * 0.5,
+      time * 0.05 * motion.motionScale + smoothedPointer.x * follow,
+      0
+    );
 
     post.render();
   };

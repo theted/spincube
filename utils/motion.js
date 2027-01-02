@@ -9,6 +9,7 @@ import {
   CORE,
   CORE_SPRING,
   FLOAT,
+  GRAB,
   PRESS,
   PULSE,
   SOLID,
@@ -59,6 +60,8 @@ export const createMotion = ({ reducedMotion = false } = {}) => {
     isCharging: false,
     pulse: { time: IDLE_PULSE_TIME, strength: 0 },
     floatOffset: 0,
+    // How far off its place the solid has been pulled, across and up
+    lean: { x: { value: 0, velocity: 0 }, y: { value: 0, velocity: 0 } },
     motionScale: reducedMotion ? 0.35 : 1,
   };
 };
@@ -154,8 +157,12 @@ export const stepMotion = (motion, { dt, time, isDragging, cameraPosition }) => 
     motion.charge = Math.max(0, motion.charge - dt * 4);
   }
 
-  // Settle back towards a slowly varying idle tumble
-  if (!isDragging) {
+  // A held solid comes to rest in your hand; let go, it settles back towards a
+  // slowly varying idle tumble
+  if (!isDragging && motion.isCharging) {
+    motion.cubeOmega.multiplyScalar(Math.exp(-GRAB.brake * dt));
+    integrateRotation(motion.cubeQuaternion, motion.cubeOmega, dt);
+  } else if (!isDragging) {
     _idle
       .set(
         SPIN.idle.x * (1 + 0.35 * Math.sin(time * 0.13)),
@@ -171,11 +178,13 @@ export const stepMotion = (motion, { dt, time, isDragging, cameraPosition }) => 
   const charge = smoothstep01(motion.charge);
   stepSpring(
     motion.scale,
-    1 - PRESS.squash * charge,
+    isDragging ? 1 + GRAB.lift : 1 - PRESS.squash * charge,
     PRESS.stiffness,
     PRESS.damping,
     dt
   );
+
+  stepLean(motion, isDragging, dt);
 
   stepSpring(motion.zoom, motion.zoomTarget, ZOOM.stiffness, ZOOM.damping, dt);
 
@@ -199,6 +208,17 @@ export const stepMotion = (motion, { dt, time, isDragging, cameraPosition }) => 
   motion.floatOffset =
     Math.sin(time * FLOAT.speed) * FLOAT.amplitude * motion.motionScale;
   return motion;
+};
+
+// Dragging right spins about the up axis and dragging down about the right
+// one, so the spin says which way the hand is going. Reduced motion keeps the
+// solid in its place
+const stepLean = (motion, isDragging, dt) => {
+  const reach = isDragging && motion.motionScale === 1 ? GRAB.lean : 0;
+  const clamp = (v) => Math.max(-GRAB.maxLean, Math.min(GRAB.maxLean, v));
+  const { x, y } = motion.lean;
+  stepSpring(x, clamp(motion.throwOmega.y * reach), GRAB.stiffness, GRAB.damping, dt);
+  stepSpring(y, clamp(-motion.throwOmega.x * reach), GRAB.stiffness, GRAB.damping, dt);
 };
 
 /** Hermite ease for 0..1 values. */

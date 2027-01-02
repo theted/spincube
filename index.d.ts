@@ -8,6 +8,7 @@ export type SpinCubeSettingGroup =
   | "SPIN"
   | "CORE_SPRING"
   | "PRESS"
+  | "GRAB"
   | "ZOOM"
   | "FLOAT"
   | "PULSE"
