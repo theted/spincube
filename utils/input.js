@@ -165,6 +165,12 @@ export const createInput = (
       spaceDown = false;
       release(false);
     };
+    // Alt-tab with Space held: its keyup goes to another window, so let go
+    windowHandlers.blur = () => {
+      if (!spaceDown) return;
+      spaceDown = false;
+      release(true);
+    };
   }
 
   const listen = (eventTarget, handlers, method) => {
