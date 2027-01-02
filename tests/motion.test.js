@@ -24,6 +24,31 @@ const run = (motion, seconds, { isDragging = false, startTime = 0 } = {}) => {
 };
 
 describe("motion", () => {
+  it("stills the tumble while held, so the solid rests in the hand", () => {
+    const motion = createMotion();
+    pressMotion(motion);
+    run(motion, 1);
+    expect(motion.cubeOmega.length()).toBeLessThan(0.01);
+  });
+
+  it("leans after a fling and swings back to its place", () => {
+    const motion = createMotion();
+    motion.throwOmega.set(0, 10, 0); // Dragged hard to the right
+    run(motion, 0.3, { isDragging: true });
+    expect(motion.lean.x.value).toBeGreaterThan(0.1);
+    releaseMotion(motion, { wasDrag: true });
+    run(motion, 3);
+    expect(motion.lean.x.value).toBeCloseTo(0, 3);
+  });
+
+  it("stays in place when dragged with reduced motion", () => {
+    const motion = createMotion({ reducedMotion: true });
+    motion.throwOmega.set(5, 10, 0);
+    run(motion, 0.3, { isDragging: true });
+    expect(motion.lean.x.value).toBe(0);
+    expect(motion.lean.y.value).toBe(0);
+  });
+
   it("charges while held and releases a stronger pulse for a longer hold", () => {
     const quick = createMotion();
     pressMotion(quick);

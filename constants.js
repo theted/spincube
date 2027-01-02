@@ -48,6 +48,9 @@ export const GLASS = {
   attenuationDistance: 3.5,
   envMapIntensity: 1.8,
   specularIntensity: 1,
+  // Radians the studio turns as the pointer crosses the window, so highlights
+  // sweep over the faces
+  lightFollow: 0.9,
 };
 
 // --- Glowing S at the core ---
@@ -98,6 +101,17 @@ export const PRESS = {
   damping: 9, // Low damping gives a jelly wobble on release
   kick: 7, // Outward scale velocity on release, times charge
   dragThreshold: 6, // Pixels of movement before a press becomes a drag
+};
+
+// How the solid answers a hand. A press catches it, a drag lifts it a little
+// towards you, and it leans after a fling before swinging back into place
+export const GRAB = {
+  brake: 9, // 1/s, how fast a press stills the tumble
+  lift: 0.05, // Scale added while it's being dragged
+  lean: 0.022, // World units of lean per rad/s of drag
+  maxLean: 0.28,
+  stiffness: 75, // The lean's spring
+  damping: 8, // Low enough to swing past centre once
 };
 
 export const ZOOM = {

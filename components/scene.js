@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { CAMERA, PRESS, SPIN } from "../constants.js";
+import { CAMERA, GLASS, PRESS, SPIN } from "../constants.js";
 import { applyOverrides } from "../utils/settings.js";
 import { createInput } from "../utils/input.js";
 import {
@@ -36,6 +36,7 @@ const DEFAULTS = {
   autoPause: true,
   overrides: {},
   onPress: null,
+  onFrame: null,
 };
 
 /**
@@ -54,6 +55,7 @@ const DEFAULTS = {
  * @param {boolean} [options.autoPause] - Stop rendering while off screen or in a hidden tab
  * @param {Object} [options.overrides] - Partial setting groups from constants.js, e.g. { CAMERA: { distance: 5 } }
  * @param {Function} [options.onPress] - Called when a press starts
+ * @param {Function} [options.onFrame] - Called after each frame with the motion and input state
  * @returns {Object} Handle with dispose, pause, resume and applySettings
  */
 export const mountSpinCube = (container, options = {}) => {
@@ -207,9 +209,16 @@ export const mountSpinCube = (container, options = {}) => {
     });
     dust.update(time, motion.pulse, charge);
     post.update(time, charge);
-    scene.environmentRotation.y = time * 0.05 * motion.motionScale;
+    // The studio drifts round by itself and turns after the pointer
+    const follow = GLASS.lightFollow * motion.motionScale;
+    scene.environmentRotation.set(
+      -smoothedPointer.y * follow * 0.5,
+      time * 0.05 * motion.motionScale + smoothedPointer.x * follow,
+      0
+    );
 
     post.render();
+    opts.onFrame?.(motion, input.state);
   };
 
   // The loop runs only while it's wanted: not paused by the caller, the

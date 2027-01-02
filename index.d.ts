@@ -8,6 +8,7 @@ export type SpinCubeSettingGroup =
   | "SPIN"
   | "CORE_SPRING"
   | "PRESS"
+  | "GRAB"
   | "ZOOM"
   | "FLOAT"
   | "PULSE"
@@ -54,6 +55,8 @@ export interface SpinCubeOptions {
   overrides?: Partial<Record<SpinCubeSettingGroup, Record<string, unknown>>>;
   /** Called when a press starts. */
   onPress?: () => void;
+  /** Called after each frame is drawn, with the motion and input state. */
+  onFrame?: (motion: Record<string, any>, input: { isDown: boolean; isDragging: boolean }) => void;
 }
 
 export interface SpinCubeHandle {
