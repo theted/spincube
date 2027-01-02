@@ -4,15 +4,36 @@
 
 import { mountSpinCube } from "./index.js";
 import { BACKDROP } from "./constants.js";
+import { createHud } from "./components/hud.js";
 import { BACKDROP_PATTERNS } from "./shaders/backdropPatterns/index.js";
 import { applyOverrides } from "./utils/settings.js";
 
-const cube = mountSpinCube(document.body, {
+const hud = createHud();
+let lit = false;
+
+const mount = (options) => {
+  try {
+    return mountSpinCube(document.body, options);
+  } catch (error) {
+    document.body.classList.add("failed"); // The page says so (index.html)
+    throw error;
+  }
+};
+
+const cube = mount({
   background: "scene",
   wheelZoom: true,
   keyboard: true,
   touchAction: "none",
   pressAnywhere: true,
+  onFrame: (motion, input) => {
+    hud(motion, input);
+    // The first frame is drawn: bring the scene up over the unlit S
+    if (!lit) {
+      lit = true;
+      document.body.classList.add("lit");
+    }
+  },
   // A press on the scene leaves focus where it was, so hand the keyboard back
   // from the debug panel's fields, or Space and "d" would stay with them
   onPress: () => {
@@ -33,6 +54,9 @@ if (params.has("look") || params.has("pattern")) {
     cube.applySettings();
   });
 }
+
+cube.renderer.domElement.setAttribute("role", "img");
+cube.renderer.domElement.setAttribute("aria-label", "A glass solid with a glowing S inside");
 
 // Debug panel: ?debug in the URL, or press "d" during development. Once it's
 // open, "d" hides and shows it in any build.

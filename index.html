@@ -11,7 +11,7 @@
     <title>Sundberg Solutions</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='%230b0e18' stroke='%23c8d8ff' stroke-opacity='.5' stroke-width='3'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='38' text-anchor='middle' fill='%23ffb066'%3ES%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2 62 32 32 62 2 32Z' fill='%23111a30' stroke='%239aacda' stroke-width='3' stroke-linejoin='round'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23f1f2f6'%3ES%3C/text%3E%3C/svg%3E"
     />
     <style>
       html,
@@ -21,9 +21,163 @@
         overflow: hidden;
         background: #05060a;
       }
+      body {
+        font: 500 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: #aab6d4;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Until the first frame: the S, unlit, where the real one will be */
+      .boot {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        height: min(22.3vh, 24.2vw);
+        fill: #f1f2f6;
+        opacity: 0.28;
+        filter: drop-shadow(0 0 18px #6f86c4);
+        transition: opacity 0.35s ease-out;
+      }
+      body > canvas {
+        opacity: 0;
+        transition: opacity 0.35s ease-out;
+      }
+      .lit > canvas {
+        opacity: 1;
+      }
+      .lit .boot {
+        opacity: 0;
+      }
+
+      /* Over the canvas, and letting every press through to it */
+      .brand,
+      .controls,
+      .sorry {
+        position: fixed;
+        z-index: 1;
+        margin: 0;
+        text-shadow: 0 0 10px #05060a, 0 0 4px #05060a;
+      }
+      .brand {
+        top: max(20px, env(safe-area-inset-top));
+        left: max(24px, env(safe-area-inset-left));
+        font-size: 16px;
+        font-weight: 300;
+        color: #f1f2f6;
+        text-decoration: none;
+        outline-offset: 6px;
+        b {
+          font-weight: 750;
+        }
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        &:focus-visible {
+          outline: 2px solid #9aacda;
+        }
+      }
+      .controls {
+        left: 0;
+        right: 0;
+        bottom: max(22px, env(safe-area-inset-bottom));
+        display: flex;
+        justify-content: center;
+        gap: clamp(28px, 5vw, 56px);
+        padding: 0;
+        list-style: none;
+        pointer-events: none;
+        li {
+          display: grid;
+          justify-items: center;
+          gap: 9px;
+          min-width: 104px;
+          transition: color 0.2s ease-out;
+        }
+        li[data-on] {
+          color: #fff;
+        }
+        kbd {
+          margin-left: 4px;
+          padding: 0 5px 1px;
+          border: 1px solid #4a5678;
+          border-bottom-width: 2px;
+          border-radius: 4px;
+          font: inherit;
+          font-size: 11px;
+        }
+      }
+      /* A groove, with the light in it showing what the hand is doing */
+      .rail {
+        width: 88px;
+        height: 4px;
+        border-radius: 2px;
+        background: #121a2e;
+        box-shadow: inset 0 1px 2px #000, 0 1px 0 #ffffff17;
+        overflow: hidden;
+        i {
+          display: block;
+          height: 100%;
+          background: linear-gradient(90deg, #7f95cf, #fff);
+          transform-origin: left;
+          transform: scaleX(0);
+        }
+      }
+      [data-full] .rail {
+        box-shadow: 0 0 12px 2px #c6d4ffb3;
+      }
+      /* Zoom is a place rather than an amount: a bead on the groove */
+      [data-control="zoom"] i {
+        width: 74px;
+        background: none;
+        transform: none;
+        &::before {
+          content: "";
+          display: block;
+          width: 14px;
+          height: 100%;
+          border-radius: 2px;
+          background: #aab6d4;
+        }
+      }
+      [data-control="zoom"][data-on] i::before {
+        background: #fff;
+      }
+      .sorry {
+        display: none;
+        left: 24px;
+        right: 24px;
+        bottom: 25vh;
+        text-align: center;
+        font-size: 15px;
+      }
+      .failed {
+        .sorry {
+          display: block;
+        }
+        .controls {
+          display: none;
+        }
+      }
+      @media (hover: none) {
+        .controls li[data-control="zoom"],
+        kbd {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
+    <svg class="boot" viewBox="0 0 610 746" aria-hidden="true">
+      <path d="M315 746L269 744L226 739L186 730L149 718L116 702L87 682L61 659L40 631L23 600L11 564L3 525L0 481L188 481L190 497L193 512L198 525L205 537L213 548L223 557L234 565L247 572L261 577L277 581L294 583L312 584L327 584L341 582L354 580L365 576L375 572L384 567L392 561L398 554L403 547L406 539L408 531L409 522L408 514L406 507L403 500L398 493L392 487L385 481L375 476L364 470L351 465L336 461L318 456L299 452L226 436L181 424L140 409L105 389L74 366L50 339L33 308L22 272L19 231L21 198L28 166L40 137L56 110L77 85L101 64L129 45L160 29L194 16L231 7L271 2L313 0L356 2L395 7L432 16L465 29L496 45L523 65L546 87L565 112L580 140L591 170L597 203L600 237L410 237L408 220L403 205L395 193L384 182L371 173L355 167L335 163L313 162L299 162L286 164L274 166L263 169L254 173L246 178L239 183L234 189L230 195L227 202L226 209L225 217L226 226L228 234L231 241L235 247L241 253L248 259L257 265L267 270L278 274L292 279L306 283L323 287L382 299L411 306L438 314L462 323L485 333L506 344L525 356L541 368L556 382L569 396L580 412L590 428L597 445L603 463L607 482L609 502L610 522L608 557L601 589L590 618L574 644L555 668L531 688L504 706L473 720L438 731L401 740L359 744L315 746Z" />
+    </svg>
+    <a class="brand" href="https://sundbergsolutions.se">sundberg <b>solutions</b></a>
+    <ul class="controls">
+      <li data-control="spin">Drag to spin<span class="rail"><i></i></span></li>
+      <li data-control="charge"><span>Hold to charge <kbd>Space</kbd></span><span class="rail"><i></i></span></li>
+      <li data-control="zoom">Scroll to zoom<span class="rail"><i></i></span></li>
+    </ul>
+    <p class="sorry">The glass needs WebGL, and this browser couldn't start it.</p>
     <script type="module" src="/main.js"></script>
     <!-- Counts the page view on the shared visit counter, without cookies. Only the live site counts. -->
     <script>new Image().src='https://visits.sundbergsolutions.se/v.gif?s=spincube&r='+encodeURIComponent(document.referrer)</script>
