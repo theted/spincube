@@ -87,6 +87,8 @@ export const createInput = (
   // wins over whatever page content lies on top of it
   const targetHandlers = {
     pointerdown(event) {
+      // A right or middle click is the browser's: its menu, or a new tab
+      if (event.button > 0) return;
       if (state.isDown || !canPress(event)) return; // Ignore extra fingers
       event.preventDefault(); // No text selection or focus change
       activePointer = event.pointerId;
@@ -164,6 +166,12 @@ export const createInput = (
       if (event.code !== "Space" || !spaceDown) return;
       spaceDown = false;
       release(false);
+    };
+    // Alt-tab with Space held: its keyup goes to another window, so let go
+    windowHandlers.blur = () => {
+      if (!spaceDown) return;
+      spaceDown = false;
+      release(true);
     };
   }
 
