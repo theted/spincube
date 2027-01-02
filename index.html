@@ -123,6 +123,10 @@
           transform: scaleX(0);
         }
       }
+      /* Nothing in the grooves until there's something to show */
+      body:not(.lit) .rail i {
+        visibility: hidden;
+      }
       [data-full] .rail {
         box-shadow: 0 0 12px 2px #c6d4ffb3;
       }
