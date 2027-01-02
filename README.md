@@ -18,16 +18,20 @@ back to face you.
 
 ## Controls
 
-- **Drag** to spin the cube; let go mid-drag to throw it. A hard throw drags
-  the S along with it before it swings back.
-- **Hold** (mouse, touch or Space) to charge. The S burns brighter, the
+- **Drag** to spin the cube; let go mid-drag to throw it. It lifts a little
+  while you hold it, leans into a hard fling and swings back, and drags the S
+  along with it before that swings back too.
+- **Hold** (mouse, touch or Space) to charge. The tumble stills in your hand, the S burns brighter, the
   backdrop lines bend in towards the cube and the dust is drawn in.
 - **Release** to fire a pulse: a ripple runs out through the backdrop lines,
   a shockwave pushes the dust away, and the cube wobbles and spins. A longer
   hold gives a stronger pulse.
 - **Scroll** to zoom.
 
-The pointer also drifts the camera slightly for parallax. With
+The pointer also drifts the camera slightly for parallax, and turns the
+studio's reflections so highlights sweep over the faces. On the standalone
+page, the three controls along the bottom light up with what you're doing: how
+hard it's spinning, how far it's charged and how close it is. With
 `prefers-reduced-motion` set, the idle motion is calmer and the dust stays put.
 
 ## Development
@@ -210,6 +214,7 @@ Recheck the embed after any three upgrade.
 
 - `index.js`, `index.d.ts` – the library entry, `mountSpinCube`
 - `main.js` – the standalone page: mounts the cube and the debug panel
+- `index.html` – that page's name, controls and loading state, and their styles
 - `components/scene.js` – wiring and the animation loop
 - `constants.js` – all tunable parameters
 - `components/` – scene pieces (stage, environment, backdrop, cube, dust,
